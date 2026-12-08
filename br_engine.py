@@ -31,9 +31,9 @@ try:
 except ImportError:
     Parser = None
 from message_ids import MESSAGE_ID_TO_NAME
-def _REX_nick(uid_str):
+def _SMN_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "REX" + str(uid_str)[-7:].translate(sup)
+    return "SMN" + str(uid_str)[-7:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2177,7 +2177,7 @@ if 'guest_generator' not in sys.modules:
 """
 RG BR RANK GLORY — Non-Active & Fast Guest Account Generator
 Integrated from Guest Generator reference for RG Web System.
-Default: 4 accounts, REX prefix, Non-Active mode.
+Default: 4 accounts, SMN prefix, Non-Active mode.
 """
 
 import hmac
@@ -2236,8 +2236,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "REX"
-    NICK_PREFIX = "REX"
+    PASSWORD_PREFIX = "SMN"
+    NICK_PREFIX = "SMN"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2417,8 +2417,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "REX") -> str:
-    clean_pfx = (prefix or "REX").strip().rstrip("_")
+def generate_random_name(prefix: str = "SMN") -> str:
+    clean_pfx = (prefix or "SMN").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
     return f"{clean_pfx}{suffix}"
@@ -2824,7 +2824,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "SMN",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3062,12 +3062,12 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "SMN",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts (Default: 4 accounts, REX prefix, Active mode).
+        Generate multiple accounts (Default: 4 accounts, SMN prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         if callback:
@@ -3102,7 +3102,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="REX", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="SMN", callback=_print_cb)
     print(f"\\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
@@ -3316,7 +3316,7 @@ def bypass_human_reconnect_delay(attempt):
     if not (SAFE_PLAY_MODE and BYPASS_TIMING_JITTER): return min(attempt * 0.5, 2.0)
     return max(0.05, min(attempt * 0.5, 2.0) + random.uniform(-0.4, 0.7))
 
-# =========================== GUEST GEN (REX) ===========================
+# =========================== GUEST GEN (SMN) ===========================
 GEN_uVer = "2018.4.12f1"
 GEN_GameVer = "1.132.21"
 GEN_ReleaseVer = "OB55"
@@ -3377,7 +3377,7 @@ def _gen_veraddr():
     return Ver, Ob, LoginBp
 
 
-GEN_NAME_PREFIX = "REX"        #  naye accounts is prefix se banenge
+GEN_NAME_PREFIX = "SMN"        #  naye accounts is prefix se banenge
 
 
 def _gen_name():
@@ -3566,10 +3566,10 @@ def _gen_one_account(ver, ob, host):
     AccessTok, OpenId = _gen_accs(Uid, Pwd, ver)
 
     sfx = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "REX"
+    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "SMN"
     candidates = [
-        f"{tag}_{sfx}",      # REX1e47   direct ye (server accept karta hai)
-        f"{tag}{sfx}",       # REX1e47   (fallback)
+        f"{tag}_{sfx}",      # SMN1e47   direct ye (server accept karta hai)
+        f"{tag}{sfx}",       # SMN1e47   (fallback)
         f"{tag}_{sfx}",        # fallback (proven)
     ]
 
@@ -3997,7 +3997,7 @@ def cache_get(uid):
                             if jwt:
                                 e = {
                                     'account_id': int(a.get("account_id") or uid),
-                                    'nickname': a.get("nickname") or a.get("name") or _REX_nick(uid),
+                                    'nickname': a.get("nickname") or a.get("name") or _SMN_nick(uid),
                                     'region': a.get("region", "BD"),
                                     'level': int(a.get("level", 2) or 2),
                                     'exp': int(a.get("exp", 48) or 48),
@@ -4036,7 +4036,7 @@ def cache_get(uid):
                                         if jwt:
                                             e = {
                                                 'account_id': int(a.get("account_id") or uid),
-                                                'nickname': a.get("nickname") or a.get("name") or _REX_nick(uid),
+                                                'nickname': a.get("nickname") or a.get("name") or _SMN_nick(uid),
                                                 'region': tdata.get("region", "BD"),
                                                 'level': int(a.get("level", 2) or 2),
                                                 'exp': int(a.get("exp", 48) or 48),
@@ -7478,7 +7478,7 @@ async def main():
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask("Bot naam prefix (khali = REX): ")
+        _pfx = await _ask("Bot naam prefix (khali = SMN): ")
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith("_") else _pfx + "_"
         print_info(f"[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...")

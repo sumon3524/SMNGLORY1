@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  REX BR RANK GLORY — Master Web System & Core Automation
-#  Brand: REX | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  SMN BR RANK GLORY — Master Web System & Core Automation
+#  Brand: SMN | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -49,9 +49,9 @@ import httpx
 from protobuf_decoder.protobuf_decoder import Parser
 
 
-def _REX_nick(uid_str):
+def _SMN_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "REX" + str(uid_str)[-7:].translate(sup)
+    return "SMN" + str(uid_str)[-7:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2297,7 +2297,7 @@ exec(compile('''# -*- coding: utf-8 -*-
 """
 RG BR RANK GLORY — Non-Active & Fast Guest Account Generator
 Integrated from Guest Generator reference for RG Web System.
-Default: 4 accounts, REX prefix, Non-Active mode.
+Default: 4 accounts, SMN prefix, Non-Active mode.
 """
 
 import hmac
@@ -2356,8 +2356,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "REX"
-    NICK_PREFIX = "REX"
+    PASSWORD_PREFIX = "SMN"
+    NICK_PREFIX = "SMN"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2537,8 +2537,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "REX") -> str:
-    clean_pfx = (prefix or "REX").strip().rstrip("_")
+def generate_random_name(prefix: str = "SMN") -> str:
+    clean_pfx = (prefix or "SMN").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
     return f"{clean_pfx}{suffix}"
@@ -2944,7 +2944,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "SMN",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3182,12 +3182,12 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "REX",
+        prefix: str = "SMN",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts (Default: 4 accounts, REX prefix, Active mode).
+        Generate multiple accounts (Default: 4 accounts, SMN prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         if callback:
@@ -3222,7 +3222,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="REX", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="SMN", callback=_print_cb)
     print(f"\\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
@@ -3262,7 +3262,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 3600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "REX2011")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "SMN2011")
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -3605,7 +3605,7 @@ def load_users() -> dict:
     try:
         with open(USERS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            # Ensure admin account is synced with ADMIN_PASSWORD ("REX2011")
+            # Ensure admin account is synced with ADMIN_PASSWORD ("SMN2011")
             admin_pwd_hash = hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest()
             if "admin" not in data or data.get("admin", {}).get("password") != admin_pwd_hash:
                 data["admin"] = {
@@ -4688,7 +4688,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                                 "uid": str(uid),
                                 "password": password or str(acc.get("password")),
                                 "account_id": str(acc.get("account_id") or uid),
-                                "nickname": acc.get("name") or _REX_nick(uid),
+                                "nickname": acc.get("name") or _SMN_nick(uid),
                                 "region": (region_override or acc.get("region") or region).upper(),
                                 "level": int(acc.get("level", 2) or 2),
                                 "exp": int(acc.get("exp", 48) or 48),
@@ -4795,7 +4795,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                     return v["data"]
                 return v if v is not None else d
 
-            nickname = _gf(4) or _REX_nick(uid)
+            nickname = _gf(4) or _SMN_nick(uid)
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
@@ -4846,7 +4846,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
 
     bot_state.register_account(
         uid=uid_str,
-        nickname=account_data.get("nickname", _REX_nick(uid_str)),
+        nickname=account_data.get("nickname", _SMN_nick(uid_str)),
         region=region,
         level=account_data.get("level", 1),
         exp=account_data.get("exp", 0),
@@ -5156,7 +5156,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "REX", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "SMN", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -5198,7 +5198,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="REX",
+                prefix="SMN",
                 active_mode=True,
                 callback=_prog
             )
@@ -5259,7 +5259,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or _REX_nick(uid_s)),
+                "nickname": str(a.get("name") or a.get("nickname") or _SMN_nick(uid_s)),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -5292,7 +5292,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or _REX_nick(uid_s)),
+                nickname=str(a.get("name") or a.get("nickname") or _SMN_nick(uid_s)),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -5338,7 +5338,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>REX GLORY PRO DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>SMN GLORY PRO DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -5346,7 +5346,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>REX GLORY PRO LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>SMN GLORY PRO LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -5354,11 +5354,11 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>REX GLORY PRO ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>SMN GLORY PRO ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "REX GLORY PRO", "version": "OB55"})
+    return aiohttp.web.json_response({"pong": True, "app": "SMN GLORY PRO", "version": "OB55"})
 
 
 async def api_stats(request):
@@ -5466,7 +5466,7 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "REX"))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "SMN"))
         return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} RG bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -5702,7 +5702,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "REX", owner_username=s["username"], launch_id=launch_id))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "SMN", owner_username=s["username"], launch_id=launch_id))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
@@ -5761,7 +5761,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or _REX_nick(auid),
+                "nickname": live.get("nickname") or a.get("nickname") or _SMN_nick(auid),
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -5899,7 +5899,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or _REX_nick(auth_uid)
+            nickname = acc_info.get("nickname") or a.get("nickname") or _SMN_nick(auth_uid)
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -6394,7 +6394,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or _REX_nick(uid)),
+                        "nickname": str(a.get("nickname") or _SMN_nick(uid)),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
